@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avoin Map: Osuna</title>
+    <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="header">
+        <h2>Avoin Map: Osuna</h2>
+        <div id="status">Initializing...</div>
+    </header>
+
+    <div class="container">
+        <div id="map">
+            <div class="map-legend">
+                <h4 id="legend-title">APV Suitability (0–100)</h4>
+                <div><span class="swatch-vhigh"></span> 5: Very High (80–100)</div>
+                <div><span class="swatch-high"></span> 4: High (65–79)</div>
+                <div><span class="swatch-mod"></span> 3: Moderate (50–64)</div>
+                <div><span class="swatch-low"></span> 2: Low (35–49)</div>
+                <div><span class="swatch-vlow"></span> 1: Very Low (&lt;35)</div>
+                <div><span class="swatch-excl"></span> Excluded / Protected / Non-Agri</div>
+                <div><span class="swatch-rev"></span> Insufficient Data / Review</div>
+                <div><span class="swatch-hvpt"></span> Nearest HV Grid Points</div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="panel-section">
+                <h3>1. Crop &amp; APV Suitability (5 Osuna Crops)</h3>
+                <label for="crop-select">Select Target Crop:</label>
+                <select id="crop-select"></select>
+
+                <label for="apv-layout-select" class="field-label-spaced">APV Layout Configuration:</label>
+                <select id="apv-layout-select">
+                    <option value="stilt_mounted">Elevated / Stilt-Mounted APV</option>
+                    <option value="inter_row">Wide Inter-Row Fixed/Tracker APV</option>
+                    <option value="vertical_bifacial">Vertical Bifacial APV</option>
+                </select>
+
+                <div class="suitability-box" id="crop-suitability-box">
+                    <div class="suit-header">
+                        <strong>APV Suitability</strong>
+                        <span id="suit-score-badge">-- / 100</span>
+                    </div>
+                    <div id="suit-class-text">Click a parcel on the map</div>
+                    <div id="suit-formula-note" class="formula-note">
+                        Full-Year Agroclimate + Soil + VWC &amp; OSM Water + HV Grid
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>2. Annual Agroclimate, Water &amp; HV Grid</h3>
+                <div class="three-cards">
+                    <div id="agroclimate-card" class="info-card">
+                        <strong>Agroclimate (Full Year — NASA POWER)</strong>
+                        <div id="agroclimate-summary">Loading annual climate summary...</div>
+                    </div>
+
+                    <div id="water-card" class="info-card water-card">
+                        <strong>Water (VWC + OSM Water Distance)</strong>
+                        <div id="water-summary">Loading VWC &amp; OpenStreetMap water distance...</div>
+                    </div>
+
+                    <div id="hv-grid-card" class="info-card grid-card">
+                        <strong>HV Grid (Spain Powerlines)</strong>
+                        <div id="hv-grid-summary">Loading HV powerlines &amp; nearest 2 points...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>3. MCDA Weights &amp; Sensitivity</h3>
+                <div id="weight-driver-note" class="hint">
+                    Adjust weights to update parcel suitability scores in real time
+                </div>
+
+                <div class="slider-group">
+                    <label>Land &amp; Soil Status: <span id="w-soil-val">40</span>%</label>
+                    <input type="range" id="w-soil" min="0" max="100" value="40" />
+                </div>
+                <div class="slider-group">
+                    <label>Annual Agroclimate &amp; Solar: <span id="w-climate-val">35</span>%</label>
+                    <input type="range" id="w-climate" min="0" max="100" value="35" />
+                </div>
+                <div class="slider-group">
+                    <label>Water (VWC+OSM) &amp; Grid: <span id="w-water-val">25</span>%</label>
+                    <input type="range" id="w-water" min="0" max="100" value="25" />
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>4. Osuna Parcel Scores &amp; Attributes</h3>
+                <p id="feature-count">Loading parcels...</p>
+                <div id="empty-state">Click on any parcel on the map.</div>
+                <table id="attribute-table" hidden>
+                    <thead>
+                        <tr>
+                            <th>Metric / Attribute</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attribute-body"></tbody>
+                </table>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
